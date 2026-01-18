@@ -129,23 +129,28 @@
           </div>
         </fieldset>
 
-        <div class="contact-form__message-area">
-          <label for="message" class="contact-form__message-label"
-            >Message</label
+        <div class="contact-form__group contact-form__message-area">
+          <label for="message" class="contact-form__label"
+            >Message *</label
           >
           <textarea
             name="message"
             id="message"
-            class="contact-form__message-text-area"
-          >
+            class=" contact-form__input contact-form__message-text-area"
+            required
+            >
           </textarea>
+          <p class="contact-form__error" id="error-message">This field is required</p>
         </div>
 
         <div class="contact-form__checkbox-group">
-          <input type="checkbox" id="consent" name="consent" />
-          <label for="consent"
-            >I consent to being contacted by the team *</label
-          >
+          <div class="contact-form__checkbox-wrapper">
+            <input type="checkbox" id="consent" name="consent" />
+            <label for="consent"
+              >I consent to being contacted by the team *</label
+            >
+          </div>
+
           <p class="contact-form__error">
             To submit this form, please consent to being contacted
           </p>

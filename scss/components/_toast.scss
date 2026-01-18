@@ -1,0 +1,49 @@
+@use '../abstracts/variables' as vars;
+
+.toast {
+  display: none; 
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: vars.$color-grey-900;
+  color: vars.$color-white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  width: calc(100% - 2rem);
+  max-width: 450px;
+  z-index: 1000;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-image: url('../images/icon-success-check.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+  }
+
+  &__description {
+    font-size: 0.875rem;
+    color: vars.$color-green-200;
+  }
+
+  &--visible {
+    display: block !important;
+    animation: slideDown 0.5s ease forwards;
+  }
+}
+
+@keyframes slideDown {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}

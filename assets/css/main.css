@@ -83,10 +83,19 @@ img {
   flex-direction: column;
   gap: 0.5rem;
 }
-.contact-form__label {
+.contact-form__label, .contact-form__message-label {
   font-size: 1rem;
   font-weight: 400;
   cursor: pointer;
+}
+.contact-form__message-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block-end: 1.5rem;
+}
+.contact-form__message-label {
+  margin-block-end: 0.5rem;
 }
 .contact-form__input, .contact-form__message-text-area {
   padding: 0.75rem 1.25rem;
@@ -131,6 +140,8 @@ img {
   border-radius: 0.5rem;
   cursor: pointer;
   transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
 }
 .contact-form__radio-item:hover {
   border-color: hsl(169, 82%, 27%);
@@ -142,21 +153,32 @@ img {
 .contact-form__radio-item label {
   cursor: pointer;
   width: 100%;
+  padding-block: 0.25rem;
+  margin: 0;
 }
 .contact-form__radio-input {
   width: auto;
   accent-color: hsl(169, 82%, 27%);
 }
-.contact-form__checkbox-group .checkbox-wrapper {
+.contact-form__checkbox-group {
+  margin-block: 1rem 2rem;
+}
+.contact-form__checkbox-wrapper {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1rem;
   cursor: pointer;
+  margin-bottom: 0.5rem;
 }
-.contact-form__checkbox-group input[type=checkbox] {
-  width: auto;
+.contact-form label {
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.contact-form input[type=checkbox] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
   accent-color: hsl(169, 82%, 27%);
-  transform: scale(1.2);
   cursor: pointer;
 }
 .contact-form__submit {
@@ -175,6 +197,56 @@ img {
 .contact-form__submit:focus-visible {
   outline: 2px solid hsl(187, 24%, 22%);
   outline-offset: 2px;
+}
+
+.toast {
+  display: none;
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: hsl(187, 24%, 22%);
+  color: hsl(0, 0%, 100%);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  width: calc(100% - 2rem);
+  max-width: 450px;
+  z-index: 1000;
+}
+.toast__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+.toast__title::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("../images/icon-success-check.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.toast__description {
+  font-size: 0.875rem;
+  color: hsl(148, 38%, 91%);
+}
+.toast--visible {
+  display: block !important;
+  animation: slideDown 0.5s ease forwards;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translate(-50%, -20px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */
