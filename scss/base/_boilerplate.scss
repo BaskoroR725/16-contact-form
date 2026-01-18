@@ -1,0 +1,19 @@
+@use "../abstracts/variables" as vars;
+
+body {
+  font-family: vars.$font-main;
+  font-size: vars.$font-size-base;
+  background-color: vars.$color-green-200;
+  color: vars.$color-grey-900;
+  min-height: 100vh;
+
+  display: grid;
+  place-content: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+main {
+  width: 100%;
+  max-width: 736px;
+}

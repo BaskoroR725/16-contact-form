@@ -1,0 +1,117 @@
+@use '../abstracts/variables' as vars;
+
+.contact-form {
+  background-color: vars.$color-white;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  margin-block: 2rem;
+  width: 100%;
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: vars.$font-weight-bold;
+    margin-block-end: 2rem;
+    letter-spacing: -1px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-block-end: 1.5rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: 1fr 1fr;
+
+      .contact-form__group:nth-child(3) {
+        grid-column: span 2;
+      }
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  &__label {
+    font-size: 1rem;
+    font-weight: vars.$font-weight-reg;
+    cursor: pointer;
+
+    &::after {
+
+    }
+  }
+
+  &__input, &__message-text-area {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid vars.$color-grey-500;
+    border-radius: 0.5rem;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:hover{
+      border-color: vars.$color-green-600;
+    }
+
+    &:focus {
+      border-color: vars.$color-green-600;
+      box-shadow: 0 0 0 1px vars.$color-green-600;
+    }
+  }
+
+  &__message-text-area {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  &__error, &__validation {
+    color: vars.$color-red;
+    font-size: 0.875rem;
+    display: none;
+  }
+
+  &__radio-group{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-block: 0.75rem 1.5rem;
+
+    @media (min-width: 640px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid vars.$color-grey-500;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover{
+      border-color: vars.$color-green-600;
+    }
+
+    &:has(input:checked){
+      background-color: vars.$color-green-200;
+      border-color: vars.$color-green-600;
+    }
+
+    label {
+      cursor: pointer;
+      width: 100%;
+    }
+  }
+
+  &__radio-input {
+    width: auto; 
+    accent-color: vars.$color-green-600;
+  }
+
+}
