@@ -4,8 +4,12 @@
   background-color: vars.$color-white;
   padding: 2.5rem;
   border-radius: 1rem;
-  margin-block: 2rem;
+  margin-block: 1rem;
   width: 100%;
+
+  @media (max-width: 480px) {
+    padding: 1.5rem;
+  }
 
   &__title {
     font-size: 1.75rem;

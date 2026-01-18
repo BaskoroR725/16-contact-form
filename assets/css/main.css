@@ -4,15 +4,19 @@ body {
   background-color: hsl(148, 38%, 91%);
   color: hsl(187, 24%, 22%);
   min-height: 100vh;
-  display: grid;
-  place-content: center;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
   padding: 1rem;
+  overflow-x: hidden;
 }
 
 main {
-  width: 100%;
+  width: 90%;
   max-width: 736px;
+  flex: 1;
+  align-items: center;
 }
 
 *,
@@ -51,12 +55,33 @@ img {
   display: block;
 }
 
+.attribution {
+  font-size: 11px;
+  text-align: center;
+  width: 100%;
+  padding-block: 0.5rem;
+  color: hsl(187, 24%, 22%);
+}
+.attribution a {
+  color: hsl(169, 82%, 27%);
+  text-decoration: none;
+  font-weight: 700;
+}
+.attribution a:hover {
+  text-decoration: underline;
+}
+
 .contact-form {
   background-color: hsl(0, 0%, 100%);
   padding: 2.5rem;
   border-radius: 1rem;
-  margin-block: 2rem;
+  margin-block: 1rem;
   width: 100%;
+}
+@media (max-width: 480px) {
+  .contact-form {
+    padding: 1.5rem;
+  }
 }
 .contact-form__title {
   font-size: 1.75rem;
