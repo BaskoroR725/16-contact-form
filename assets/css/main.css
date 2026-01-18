@@ -259,7 +259,7 @@ img {
   color: hsl(148, 38%, 91%);
 }
 .toast--visible {
-  display: block !important;
+  display: block;
   animation: slideDown 0.5s ease forwards;
 }
 

@@ -1,7 +1,7 @@
-@use '../abstracts/variables' as vars;
+@use "../abstracts/variables" as vars;
 
 .toast {
-  display: none; 
+  display: none;
   position: fixed;
   top: 1.5rem;
   left: 50%;
@@ -26,7 +26,7 @@
       display: inline-block;
       width: 20px;
       height: 20px;
-      background-image: url('../images/icon-success-check.svg');
+      background-image: url("../images/icon-success-check.svg");
       background-size: contain;
       background-repeat: no-repeat;
     }
@@ -38,12 +38,18 @@
   }
 
   &--visible {
-    display: block !important;
+    display: block;
     animation: slideDown 0.5s ease forwards;
   }
 }
 
 @keyframes slideDown {
-  from { transform: translate(-50%, -20px); opacity: 0; }
-  to { transform: translate(-50%, 0); opacity: 1; }
+  from {
+    transform: translate(-50%, -20px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
 }
