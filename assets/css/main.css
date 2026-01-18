@@ -147,5 +147,34 @@ img {
   width: auto;
   accent-color: hsl(169, 82%, 27%);
 }
+.contact-form__checkbox-group .checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+.contact-form__checkbox-group input[type=checkbox] {
+  width: auto;
+  accent-color: hsl(169, 82%, 27%);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+.contact-form__submit {
+  width: 100%;
+  background-color: hsl(169, 82%, 27%);
+  color: hsl(0, 0%, 100%);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+.contact-form__submit:hover {
+  background-color: hsl(169, 82%, 17%);
+}
+.contact-form__submit:focus-visible {
+  outline: 2px solid hsl(187, 24%, 22%);
+  outline-offset: 2px;
+}
 
 /*# sourceMappingURL=main.css.map */

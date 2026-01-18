@@ -73,6 +73,7 @@
     display: none;
   }
 
+  // Radio
   &__radio-group{
     display: grid;
     grid-template-columns: 1fr;
@@ -112,6 +113,44 @@
   &__radio-input {
     width: auto; 
     accent-color: vars.$color-green-600;
+  }
+
+  // Checkbox
+  &__checkbox-group {
+    .checkbox-wrapper{
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    input[type='checkbox']{
+      width: auto;
+      accent-color: vars.$color-green-600;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    background-color: vars.$color-green-600;
+    color: vars.$color-white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: vars.$font-weight-bold;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      // Kita gunakan fungsi darken bawaan Sass untuk interaksi hover
+      background-color: darken(vars.$color-green-600, 10%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid vars.$color-grey-900;
+      outline-offset: 2px;
+    }
   }
 
 }
